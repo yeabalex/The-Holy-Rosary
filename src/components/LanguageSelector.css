@@ -1,0 +1,66 @@
+/* ── Language Selector ── */
+/* Mobile-first: compact, bottom-left to avoid overlap with title */
+.lang-selector {
+  display: flex;
+  gap: 2px;
+  backdrop-filter: blur(12px);
+  background: rgba(212, 165, 116, 0.04);
+  border: 1px solid rgba(212, 165, 116, 0.1);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.lang-btn {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: rgba(212, 165, 116, 0.45);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.lang-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.lang-btn:hover {
+  color: rgba(212, 165, 116, 0.8);
+  background: rgba(212, 165, 116, 0.06);
+}
+
+.lang-btn--selected {
+  color: rgba(212, 165, 116, 0.95);
+  background: rgba(212, 165, 116, 0.1);
+  border-color: rgba(212, 165, 116, 0.2);
+}
+
+/* Tablet+ : move to top-left corner */
+@media (min-width: 768px) {
+  .lang-selector {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .lang-btn {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .lang-selector {
+  }
+
+  .lang-btn {
+    font-size: 0.82rem;
+    padding: 6px 14px;
+  }
+}

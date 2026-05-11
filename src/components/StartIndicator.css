@@ -1,0 +1,73 @@
+/* ── Start Indicator ── */
+.start-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+  animation: startFadeIn 1s ease-out;
+}
+
+.start-indicator-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  color: rgba(212, 165, 116, 0.85);
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 5px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 165, 116, 0.15);
+  white-space: nowrap;
+}
+
+.start-indicator-arrow {
+  display: flex;
+  justify-content: center;
+  animation: arrowBounce 1.5s ease-in-out infinite;
+}
+
+.start-indicator-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(212, 165, 116, 0.6);
+  animation: pulseGlow 2s ease-in-out infinite;
+  margin-top: 2px;
+}
+
+@keyframes startFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arrowBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    box-shadow: 0 0 4px rgba(212, 165, 116, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(212, 165, 116, 0.5);
+    transform: scale(1.3);
+  }
+}

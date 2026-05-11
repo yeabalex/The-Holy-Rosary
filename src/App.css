@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+/* ── Benaiah (Amharic) ── */
+@font-face {
+  font-family: 'Benaiah';
+  src: url('./assets/Benaiah Amharic Typeface/Benaiah.otf') format('opentype'),
+       url('./assets/Benaiah Amharic Typeface/Benaiah.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #0a0a0f;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Amharic font override */
+.lang-am,
+.lang-am .title-overlay h1,
+.lang-am .title-overlay p,
+.lang-am .reset-btn,
+.lang-am .mystery-toggle,
+.lang-am .mystery-section-title,
+.lang-am .mystery-card,
+.lang-am .mystery-card-name,
+.lang-am .mystery-card-days,
+.lang-am .mystery-card-badge,
+.lang-am .day-btn,
+.lang-am .lang-btn {
+  font-family: 'Benaiah', 'Cormorant Garamond', serif;
+}
+
+/* ── App Container ── */
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100dvh; /* dynamic viewport height for mobile browsers */
+  overflow: hidden;
+}
+
+/* ── Title Overlay ── */
+.title-overlay {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+
+.title-overlay h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 1.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(212, 165, 116, 0.7);
+  margin-bottom: 4px;
+}
+
+.title-overlay p {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: rgba(212, 165, 116, 0.35);
+}
+
+/* ── Action Buttons Container ── */
+.action-buttons {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.reset-btn {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(212, 165, 116, 0.85);
+  background: rgba(212, 165, 116, 0.08);
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  padding: 8px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.reset-btn:hover {
+  background: rgba(212, 165, 116, 0.15);
+  border-color: rgba(212, 165, 116, 0.4);
+  color: rgba(212, 165, 116, 1);
+}
+
+/* ── Bottom Center Controls ── */
+.bottom-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.mute-btn {
+  background: rgba(212, 165, 116, 0.08);
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  color: #d4af6a;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mute-btn:hover {
+  background: rgba(212, 165, 116, 0.15);
+}
+
+/* ═══════════════════════════════════
+   Tablet and up (≥ 768px)
+   ═══════════════════════════════════ */
+@media (min-width: 768px) {
+  .title-overlay {
+    top: 32px;
+  }
+
+  .title-overlay h1 {
+    font-size: 2rem;
+    letter-spacing: 0.35em;
+    margin-bottom: 6px;
+  }
+
+  .title-overlay p {
+    font-size: 0.88rem;
+    letter-spacing: 0.15em;
+  }
+
+  .action-buttons {
+    bottom: 32px;
+  }
+
+  .reset-btn {
+    font-size: 0.9rem;
+    padding: 10px 28px;
+  }
+
+  .bottom-controls {
+    top: 32px;
+    left: 24px;
+    bottom: auto;
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════
+   Desktop (≥ 1024px)
+   ═══════════════════════════════════ */
+@media (min-width: 1024px) {
+  .title-overlay {
+    top: 40px;
+  }
+
+  .title-overlay h1 {
+    font-size: 2.4rem;
+  }
+
+  .title-overlay p {
+    font-size: 0.95rem;
+  }
+
+  .action-buttons {
+    bottom: 36px;
+  }
+
+  .bottom-controls {
+    top: 36px;
+    left: 32px;
+  }
+
+  .reset-btn {
+    font-size: 0.95rem;
+  }
+}
