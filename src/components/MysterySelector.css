@@ -56,6 +56,7 @@
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
 }
 
 .mystery-panel--open {
@@ -149,20 +150,30 @@
 }
 
 .mystery-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 12px 14px;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
   font-family: 'Cormorant Garamond', serif;
   color: rgba(212, 165, 116, 0.6);
   background: rgba(212, 165, 116, 0.03);
   border: 1px solid rgba(212, 165, 116, 0.08);
   border-radius: 8px;
-  cursor: pointer;
   transition: all 0.3s ease;
-  text-align: left;
   width: 100%;
+}
+
+.mystery-card-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 14px;
+  padding-right: 40px;
+  cursor: pointer;
+  text-align: left;
 }
 
 .mystery-card:hover {
@@ -182,6 +193,64 @@
   align-items: center;
   gap: 8px;
   width: 100%;
+}
+
+.mystery-expand-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: rgba(212, 165, 116, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mystery-expand-btn:hover {
+  color: rgba(212, 165, 116, 0.8);
+}
+
+.mystery-expand-btn--open {
+  transform: rotate(180deg);
+  color: rgba(212, 165, 116, 0.9);
+}
+
+.mystery-decades-list {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px 12px 14px;
+  border-top: 1px solid rgba(212, 165, 116, 0.1);
+  margin-top: 4px;
+  animation: slideDown 0.3s ease forwards;
+}
+
+.mystery-decades-list--open {
+  display: flex;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mystery-decade-item {
+  font-size: 0.85rem;
+  color: rgba(240, 219, 184, 0.7);
+  padding-left: 8px;
+  position: relative;
+}
+
+.mystery-decade-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: rgba(212, 165, 116, 0.4);
 }
 
 .mystery-card-name {
@@ -226,7 +295,7 @@
 
   .mystery-panel {
     width: 320px;
-    border-left: 1px solid rgba(212, 165, 116, 0.1);
+    border-left: 1px solid rgba(212, 165, 116, 0.25);
     background: rgba(8, 8, 14, 0.92);
   }
 
@@ -250,8 +319,18 @@
   }
 
   .mystery-card {
+    padding: 0;
+  }
+
+  .mystery-card-top {
     padding: 14px 16px;
+    padding-right: 44px;
     gap: 4px;
+  }
+
+  .mystery-expand-btn {
+    top: 14px;
+    right: 14px;
   }
 
   .mystery-card-name {
@@ -298,8 +377,14 @@
     min-width: 40px;
   }
 
-  .mystery-card {
+  .mystery-card-top {
     padding: 14px 18px;
+    padding-right: 48px;
+  }
+
+  .mystery-expand-btn {
+    top: 14px;
+    right: 16px;
   }
 
   .mystery-card-name {

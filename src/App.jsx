@@ -20,7 +20,8 @@ export default function App() {
   const audioRef = useRef(null)
 
   // Audio state
-  const [isMuted, setIsMuted] = useState(false)
+  const [isMuted, setIsMuted] = useState(true) // Start muted until user choice
+  const [showAudioPopup, setShowAudioPopup] = useState(true)
 
   // Language
   const [lang, setLang] = useState('en')
@@ -28,26 +29,22 @@ export default function App() {
   const currentPrayers = lang === 'am' ? PRAYERS_AM : PRAYERS_EN
   const currentMysteryDetails = lang === 'am' ? MYSTERY_DETAILS_AM : MYSTERY_DETAILS_EN
 
+  const handleAudioChoice = useCallback((enable) => {
+    setIsMuted(!enable)
+    setShowAudioPopup(false)
+    if (enable && audioRef.current) {
+      audioRef.current.volume = 0.4
+      audioRef.current.play().catch(() => {})
+    }
+  }, [])
+
   // Audio Playback effect (browser autoplay requires interaction)
   useEffect(() => {
-    const handleInteraction = () => {
-      if (audioRef.current && audioRef.current.paused && !isMuted) {
-        audioRef.current.volume = 0.4
-        audioRef.current.play().catch(() => { })
-      }
-    }
-
-    // Play immediately if allowed
-    if (audioRef.current && !isMuted) {
+    if (!showAudioPopup && !isMuted && audioRef.current) {
       audioRef.current.volume = 0.4
-      audioRef.current.play().catch(() => {
-        // Fallback to waiting for interaction
-        document.addEventListener('click', handleInteraction, { once: true })
-      })
+      audioRef.current.play().catch(() => {})
     }
-
-    return () => document.removeEventListener('click', handleInteraction)
-  }, [isMuted])
+  }, [isMuted, showAudioPopup])
 
   // Default to today's recommended mystery
   const todayMystery = useMemo(() => getMysteryForDay(new Date().getDay()), [])
@@ -99,16 +96,35 @@ export default function App() {
   const handleReset = useCallback(() => {
     setCurrentSequenceIndex(null)
     setCameraMode('overview')
+    setActivePrayer(null)
+  }, [])
+
+  const handleClosePrayer = useCallback(() => {
+    setActivePrayer(null)
+    setCurrentSequenceIndex(null)
   }, [])
 
   return (
-    <div className={`app-container ${lang === 'am' ? 'lang-am' : ''}`}>
+    <div className={`app-container ${lang === 'am' ? 'lang-am' : ''} ${panelOpen ? 'panel-is-open' : ''}`}>
+      {showAudioPopup && (
+        <div className="audio-popup-overlay">
+          <div className="audio-popup-card">
+            <h2>Background Music</h2>
+            <p>Would you like to enable the background choir music?</p>
+            <div className="audio-popup-actions">
+              <button className="audio-popup-btn" onClick={() => handleAudioChoice(false)}>No Thanks</button>
+              <button className="audio-popup-btn audio-popup-btn--primary" onClick={() => handleAudioChoice(true)}>Yes, Enable</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="title-overlay">
         <h1>{t.title}</h1>
         <p>{t[selectedMystery] || t.fiveDecades}</p>
       </div>
 
-      <div className="bottom-controls">
+      <div className="top-left-controls">
         <button className="mute-btn" onClick={() => setIsMuted(!isMuted)}>
           {isMuted ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -124,7 +140,6 @@ export default function App() {
             </svg>
           )}
         </button>
-        <LanguageSelector selectedLang={lang} onSelectLang={setLang} />
       </div>
 
       <audio
@@ -138,9 +153,19 @@ export default function App() {
         selectedMystery={selectedMystery}
         onSelectMystery={setSelectedMystery}
         isOpen={panelOpen}
-        onToggle={() => setPanelOpen((o) => !o)}
+        onToggle={() => {
+          if (!panelOpen && activePrayer) {
+            handleClosePrayer()
+          }
+          setPanelOpen((o) => !o)
+        }}
         t={t}
-      />
+      >
+        <div className="mystery-section">
+          <h3 className="mystery-section-title">{t.language || 'Language'}</h3>
+          <LanguageSelector selectedLang={lang} onSelectLang={setLang} />
+        </div>
+      </MysterySelector>
 
       {/* Action Buttons Container */}
       <div className="action-buttons">
@@ -207,6 +232,7 @@ export default function App() {
       <PrayerDisplay
         activePrayer={activePrayer}
         onCompleteBead={currentSequenceIndex !== null ? handleNextBead : undefined}
+        onClose={handleClosePrayer}
       />
     </div>
   )

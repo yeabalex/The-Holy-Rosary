@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import './PrayerDisplay.css'
 
-export default function PrayerDisplay({ activePrayer, onCompleteBead }) {
+export default function PrayerDisplay({ activePrayer, onCompleteBead, onClose }) {
   const [displayedText, setDisplayedText] = useState('')
   const [currentIndex, setCurrentIndex] = useState(0)
 
@@ -50,6 +50,11 @@ export default function PrayerDisplay({ activePrayer, onCompleteBead }) {
 
   return (
     <div className="prayer-display-container">
+      {onClose && (
+        <button className="prayer-close-btn" onClick={onClose} aria-label="Close">
+          ✕
+        </button>
+      )}
       <h2 className="prayer-display-title">{currentPrayer.title}</h2>
       <div className="prayer-display-text">{displayedText}</div>
       {(!isLastPrayerInBead || onCompleteBead) && (
