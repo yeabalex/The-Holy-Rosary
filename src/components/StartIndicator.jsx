@@ -37,6 +37,7 @@ export default function StartIndicator({ position, label = 'Start here' }) {
       <Html
         center
         distanceFactor={6}
+        zIndexRange={[1, 5]}
         style={{ pointerEvents: 'auto' }}
       >
         <div className="start-indicator" onClick={() => setVisible(false)}>

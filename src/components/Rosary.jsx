@@ -144,7 +144,7 @@ function generatePendantTail(medalPosition) {
  * @param {Object} props.prayers - Dictionary of basic prayers
  * @param {Array} props.mysteryDetails - Array of 5 mystery details for the selected mystery
  */
-export default function Rosary({ onBeadClick, startLabel, prayers, mysteryDetails, onSequenceReady, activeBeadIndex }) {
+export default function Rosary({ onBeadClick, startLabel, prayers, mysteryDetails, onSequenceReady, activeBeadIndex, isStarted }) {
   const layout = useMemo(() => {
     const medalPos = [0, 0, 3.82]
     const pendant = generatePendantTail(medalPos)
@@ -316,7 +316,9 @@ export default function Rosary({ onBeadClick, startLabel, prayers, mysteryDetail
       </Suspense>
 
       {/* ---- Start here indicator ---- */}
-      <StartIndicator position={pendant.crucifixPos} label={startLabel || 'Start here'} />
+      {!isStarted && (
+        <StartIndicator position={pendant.crucifixPos} label={startLabel || 'Start here'} />
+      )}
     </group>
   )
 }

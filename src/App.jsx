@@ -201,6 +201,7 @@ export default function App() {
           mysteryDetails={currentMysteryDetails[selectedMystery]}
           onSequenceReady={handleSequenceReady}
           activeBeadIndex={currentSequenceIndex !== null ? fullSequence[currentSequenceIndex]?.index : null}
+          isStarted={cameraMode !== 'overview'}
         />
 
         <CameraController mode={cameraMode} targetPos={cameraTarget} controlsRef={controlsRef} />

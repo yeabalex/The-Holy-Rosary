@@ -14,7 +14,7 @@ export default function BeadNumber({ number, label, offset = [0.15, 0.05, 0] }) 
 
   return (
     <group position={offset}>
-      <Html center distanceFactor={8} style={{ pointerEvents: 'none' }}>
+      <Html center distanceFactor={8} zIndexRange={[1, 5]} style={{ pointerEvents: 'none' }}>
         <div className="bead-number">{label || number}</div>
       </Html>
     </group>
