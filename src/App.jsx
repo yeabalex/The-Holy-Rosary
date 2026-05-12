@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
 import { useRef, useState, useCallback, useMemo, useEffect } from 'react'
 import Rosary from './components/Rosary'
@@ -14,6 +14,7 @@ import PrayerDisplay from './components/PrayerDisplay'
 import './App.css'
 
 export default function App() {
+  const [dpr, setDpr] = useState(1.5)
   const [cameraMode, setCameraMode] = useState('overview') // 'overview', 'focus', 'free'
   const [cameraTarget, setCameraTarget] = useState(null)
   const controlsRef = useRef()
@@ -34,7 +35,7 @@ export default function App() {
     setShowAudioPopup(false)
     if (enable && audioRef.current) {
       audioRef.current.volume = 0.4
-      audioRef.current.play().catch(() => {})
+      audioRef.current.play().catch(() => { })
     }
   }, [])
 
@@ -42,7 +43,7 @@ export default function App() {
   useEffect(() => {
     if (!showAudioPopup && !isMuted && audioRef.current) {
       audioRef.current.volume = 0.4
-      audioRef.current.play().catch(() => {})
+      audioRef.current.play().catch(() => { })
     }
   }, [isMuted, showAudioPopup])
 
@@ -182,6 +183,7 @@ export default function App() {
 
       <Canvas
         shadows
+        dpr={dpr}
         camera={{ position: [0, 20, 0.01], fov: 50 }}
         gl={{
           antialias: true,
@@ -190,6 +192,7 @@ export default function App() {
         }}
         style={{ height: '100vh', width: '100vw' }}
       >
+        <PerformanceMonitor onIncline={() => setDpr(2)} onDecline={() => setDpr(1)} />
         <SceneLighting />
         <Rosary
           onBeadClick={handleFocus}

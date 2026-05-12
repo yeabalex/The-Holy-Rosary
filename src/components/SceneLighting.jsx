@@ -51,6 +51,8 @@ export default function SceneLighting() {
         opacity={0.3}
         scale={12}
         blur={2.5}
+        resolution={512}
+        frames={1}
         far={4}
         color="#000000"
       />
